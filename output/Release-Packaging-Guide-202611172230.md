@@ -21,9 +21,9 @@
 
 - 签名密钥库：`app/release/citonsong-release.keystore`（RSA 2048，别名 `citonsong`，有效期 10000 天）
 - 签名配置：`app/build.gradle.kts` 已定义 `signingConfigs.release` 并挂接到 `buildTypes.release`
-- 签名密码：`gradle.properties`（`CITONSONG_STORE_PASSWORD` / `CITONSONG_KEY_PASSWORD`，当前为演示口令 `citonsong2026`）
+- 签名密码：`gradle.properties`（`CITONSONG_STORE_PASSWORD` / `CITONSONG_KEY_PASSWORD`，当前为演示口令 `[已脱敏]`）
 
-> **安全声明**：该密钥为比赛演示用途的自签名密钥，口令已入库。正式对外发布前必须更换独立密钥（不入库）、正式包名与商户签名。
+> **安全声明**：该密钥为比赛演示用途的自签名密钥。口令已脱敏不入库（走 `local.properties`/环境变量注入，见 `gradle.properties` 注释）。正式对外发布前必须更换独立密钥（不入库）、正式包名与商户签名。
 
 ### 2.2 构建命令（需 JDK 17+ 与 Android SDK、网络可用）
 
