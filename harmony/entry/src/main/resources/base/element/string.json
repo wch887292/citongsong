@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "刺桐弦歌主模块：闽南语歌曲与南音传承播放平台"
+    },
+    {
+      "name": "ability_desc",
+      "value": "刺桐弦歌播放器主入口"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "刺桐弦歌"
+    },
+    {
+      "name": "background_playback_reason",
+      "value": "退后台时继续播放南音与闽南语音乐"
+    }
+  ]
+}

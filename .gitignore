@@ -1,0 +1,47 @@
+# === IDE / 工具缓存 ===
+*.iml
+.idea/
+.kotlin/
+.kotlin/**
+.gradle/
+.externalNativeBuild
+.cxx
+captures/
+.DS_Store
+*.codeartsdoer/
+.codeartsdoer/
+.workbuddy/
+.arts/
+.security/
+oh-package-lock.json5
+
+# === 构建产物（165MB，绝不入库） ===
+build/
+app/build/
+harmony/build/
+**/build/
+
+# === 本地配置（各开发机路径不同） ===
+/local.properties
+**/local.properties
+
+# === 交付打包产物（82MB zip，由源码重新打包） ===
+*.zip
+刺桐弦歌_*.zip
+**/*.zip
+
+# === 演示音源：由 scripts/gen_library.py 程序合成，可从脚本再生成 ===
+# 注：比赛演示需离线音源，故默认保留 app/src/main/assets/audio/ 入库；
+# 若远端仓库因体积需瘦身，可临时注释下行、本地保留。
+# app/src/main/assets/audio/
+
+# === 密钥库：口令必须走环境变量，文件本身保留（构建需要） ===
+# 口令严禁写进 build.gradle.kts 明文（见下方 build.gradle.kts 脱敏）
+
+# === 输出目录：TDD/复盘报告为文档资产，保留入库 ===
+# output/
+
+# === 临时与日志 ===
+*.log
+*.tmp
+tmp-*/

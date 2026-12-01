@@ -1,0 +1,6 @@
+# Define project specific obfuscation rules here.
+# (obfuscation is disabled in buildOptionSet; rules kept for future release builds)
+-enable-property-obfuscation
+-enable-toplevel-obfuscation
+-enable-filename-obfuscation
+-enable-export-obfuscation

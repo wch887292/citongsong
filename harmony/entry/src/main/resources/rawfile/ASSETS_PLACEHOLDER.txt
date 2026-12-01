@@ -1,0 +1,15 @@
+[调用方资产拷贝说明 —— 本目录 rawfile/ 用于存放运行时资源]
+
+1. 曲目元数据：
+   源：app/src/main/assets/demo/tracks.json
+   目标：entry/src/main/resources/rawfile/tracks.json
+   代码通过 resourceManager.getRawFileContent('tracks.json') 读取并解析。
+
+2. 音频文件：
+   源：app/src/main/assets/audio/*.m4a
+   目标：entry/src/main/resources/rawfile/audio/*.m4a
+   即 rawfile 下需建立 audio/ 子目录，例如 rawfile/audio/lib_001.m4a。
+   tracks.json 中 audioPath 字段（如 "lib_001.m4a"）映射为
+   resourceManager.getRawFdSync('audio/' + audioPath) 读取。
+
+音频与 JSON 由调用方拷贝后，重新构建安装即可播放。

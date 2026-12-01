@@ -1,0 +1,11 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "citongxuange",
+  "version": "1.0.0",
+  "description": "刺桐弦歌 - 闽南语歌曲与南音传承播放平台（比赛演示工程，零三方依赖）",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {},
+  "devDependencies": {}
+}
