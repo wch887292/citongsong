@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -17,21 +19,25 @@ android {
         versionName = "1.0.0-demo"
     }
 
+    // 签名口令读取链：命令行 -P 属性 → 环境变量 → local.properties(已 gitignore)。
+    // 严禁明文写进版本库（复盘报告 2026-11-24 特别提示第 1 条）。
+    val localProps = Properties()
+    val localFile = rootProject.file("local.properties")
+    if (localFile.exists()) localFile.inputStream().use { localProps.load(it) }
+    fun signingSecret(key: String): String {
+        val v: String? = (project.findProperty(key) as String?)
+            ?: System.getenv(key)
+            ?: localProps.getProperty(key)
+        return v?.takeIf { it.isNotBlank() && it != "***" }
+            ?: error("未提供签名口令 $key：请通过 -P$key=*** / 环境变量 $key / local.properties(不入库) 注入，勿将明文口令提交至版本库")
+    }
+
     signingConfigs {
         create("release") {
-            // 口令必须走环境变量，严禁明文写进版本库（复盘报告 2026-11-24 特别提示第 1 条）。
-            // 本地构建：gradle -PCITONSONG_STORE_PASSWORD=xxx -PCITONSONG_KEY_PASSWORD=xxx assembleRelease
-            // 或写入 local.properties（已被 .gitignore 排除）：
-            //   CITONSONG_STORE_PASSWORD=xxx
-            //   CITONSONG_KEY_PASSWORD=xxx
             storeFile = file("release/citonsong-release.keystore")
-            storePassword = project.findProperty("CITONSONG_STORE_PASSWORD") as String?
-                ?: System.getenv("CITONSONG_STORE_PASSWORD")
-                ?: error("未提供签名口令：请通过环境变量 CITONSONG_STORE_PASSWORD 或 -PCITONSONG_STORE_PASSWORD 注入，勿将明文口令提交至版本库")
+            storePassword = signingSecret("CITONSONG_STORE_PASSWORD")
             keyAlias = "citonsong"
-            keyPassword = project.findProperty("CITONSONG_KEY_PASSWORD") as String?
-                ?: System.getenv("CITONSONG_KEY_PASSWORD")
-                ?: error("未提供签名口令：请通过环境变量 CITONSONG_KEY_PASSWORD 或 -PCITONSONG_KEY_PASSWORD 注入，勿将明文口令提交至版本库")
+            keyPassword = signingSecret("CITONSONG_KEY_PASSWORD")
         }
     }
 
